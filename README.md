@@ -45,7 +45,8 @@ npm run format:check # cek apakah format sudah rapi
 │   ├── og-image.png
 │   └── images/projects/    # sampul proyek (WebP/SVG)
 ├── scripts/
-│   └── generate-assets.mjs # generate ulang og-image.png
+│   ├── generate-assets.mjs # generate ulang og-image.png
+│   └── format-dist.mjs     # rapikan HTML hasil build
 └── src/
     ├── components/         # Navbar, Hero, About, Projects, dll.
     ├── data/
@@ -93,6 +94,11 @@ npm run format:check  # hanya memeriksa, tanpa mengubah file
 
 File hasil build (`dist/`), dependensi, dan aset biner (gambar/PDF) dilewati
 melalui `.prettierignore`, jadi aman dijalankan kapan saja.
+
+`npm run build` juga otomatis merapikan `dist/index.html` dan halaman HTML
+lainnya lewat `scripts/format-dist.mjs`, sehingga hasil build tetap mudah
+dibaca. File yang diedit tetap file sumber di `src/` — perubahan pada `dist/`
+akan tertimpa saat build berikutnya.
 
 ## 🌐 Rute
 

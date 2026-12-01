@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   // Ganti dengan domain final Anda agar canonical & OG tags benar.
   site: 'https://example.com',
+  // Jangan minify HTML agar hasil build (dist/index.html) tetap mudah dibaca.
+  compressHTML: false,
   i18n: {
     defaultLocale: 'id',
     locales: ['id', 'en'],
