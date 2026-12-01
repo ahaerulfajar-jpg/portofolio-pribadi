@@ -1,0 +1,30 @@
+---
+import { icons } from '@iconify-json/simple-icons';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = 'h-4 w-4' } = Astro.props;
+
+// Terima format "simple-icons:github" maupun "github".
+const slug = name.includes(':') ? name.slice(name.indexOf(':') + 1) : name;
+const icon = icons.icons[slug];
+const width = icon?.width ?? icons.width ?? 24;
+const height = icon?.height ?? icons.height ?? 24;
+const body = icon?.body ?? '';
+---
+
+{
+  body && (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox={`0 0 ${width} ${height}`}
+      fill="currentColor"
+      class={className}
+      aria-hidden="true"
+      set:html={body}
+    />
+  )
+}

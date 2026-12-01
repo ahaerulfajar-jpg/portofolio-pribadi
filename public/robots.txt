@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Ganti domain di bawah dengan domain final Anda, lalu aktifkan baris sitemap
+# jika Anda menambahkan integrasi sitemap.
+# Sitemap: https://example.com/sitemap-index.xml

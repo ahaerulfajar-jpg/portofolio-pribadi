@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Orbit UI preview">
+  <defs>
+    <linearGradient id="o4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b14"/>
+      <stop offset="1" stop-color="#181033"/>
+    </linearGradient>
+    <radialGradient id="o4glow" cx="0.1" cy="0.9" r="0.8">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="o4grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <linearGradient id="o4btn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#o4bg)"/>
+  <rect width="800" height="500" fill="url(#o4grid)"/>
+  <rect width="800" height="500" fill="url(#o4glow)"/>
+
+  <rect x="80" y="66" width="640" height="368" rx="18" fill="#0f0f1c" stroke="#ffffff" stroke-opacity="0.12"/>
+  <path d="M80 108h640" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="104" y="82" width="24" height="24" rx="7" fill="url(#o4btn)"/>
+  <rect x="140" y="88" width="80" height="12" rx="6" fill="#ffffff" fill-opacity="0.14"/>
+  <rect x="606" y="84" width="90" height="20" rx="10" fill="#ffffff" fill-opacity="0.06"/>
+
+  <rect x="108" y="134" width="284" height="132" rx="14" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="126" y="152" width="58" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="126" y="176" width="112" height="34" rx="10" fill="url(#o4btn)"/>
+  <rect x="144" y="190" width="76" height="7" rx="3.5" fill="#08080c" fill-opacity="0.85"/>
+  <rect x="252" y="176" width="112" height="34" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+  <rect x="270" y="190" width="72" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.35"/>
+  <rect x="126" y="226" width="200" height="10" rx="5" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="126" y="246" width="150" height="10" rx="5" fill="#ffffff" fill-opacity="0.05"/>
+
+  <rect x="412" y="134" width="284" height="132" rx="14" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="430" y="152" width="58" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <circle cx="446" cy="196" r="18" fill="url(#o4btn)"/>
+  <rect x="476" y="186" width="120" height="8" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+  <rect x="476" y="202" width="82" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.12"/>
+  <rect x="430" y="228" width="52" height="18" rx="9" fill="#22d3ee" fill-opacity="0.25"/>
+  <circle cx="472" cy="237" r="7" fill="#22d3ee"/>
+  <rect x="498" y="232" width="60" height="10" rx="5" fill="#ffffff" fill-opacity="0.1"/>
+
+  <rect x="108" y="286" width="588" height="118" rx="14" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="126" y="306" width="70" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <circle cx="142" cy="348" r="14" fill="#22d3ee"/>
+  <circle cx="176" cy="348" r="14" fill="#a855f7"/>
+  <circle cx="210" cy="348" r="14" fill="#f472b6"/>
+  <circle cx="244" cy="348" r="14" fill="#34d399"/>
+  <circle cx="278" cy="348" r="14" fill="#facc15"/>
+
+  <rect x="320" y="326" width="170" height="36" rx="10" fill="#08080c" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="336" y="341" width="90" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.16"/>
+  <rect x="512" y="326" width="164" height="36" rx="10" fill="url(#o4btn)" fill-opacity="0.9"/>
+  <rect x="544" y="341" width="100" height="7" rx="3.5" fill="#08080c" fill-opacity="0.85"/>
+  <rect x="126" y="376" width="120" height="8" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+</svg>

@@ -1,0 +1,29 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container-page">
+    <SectionHeading
+      id="projects-title"
+      icon="code"
+      eyebrow={t('projects.eyebrow')}
+      title={t('projects.title')}
+      description={t('projects.description')}
+    />
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2">
+      {
+        projects.map((project, index) => (
+          <ProjectCard project={project} index={index} />
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { title = t('meta.title'), description = t('meta.description') } = Astro.props;
+
+const base = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, base);
+const ogImage = new URL('/og-image.png', base);
+const homeId = new URL('/', base);
+const homeEn = new URL('/en/', base);
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="id" href={homeId.href} />
+    <link rel="alternate" hreflang="en" href={homeEn.href} />
+    <link rel="alternate" hreflang="x-default" href={homeId.href} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#08080c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t('meta.title')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+  </head>
+  <body class="min-h-screen overflow-x-hidden">
+    <a href="#main" class="skip-link">{t('a11y.skip')}</a>
+    <slot />
+
+    <script>
+      // Animasi muncul saat elemen masuk viewport.
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      let observer: IntersectionObserver | undefined;
+
+      const reveal = (el: HTMLElement) => {
+        el.classList.add('is-visible');
+        observer?.unobserve(el);
+      };
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) reveal(entry.target as HTMLElement);
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+        );
+        revealEls.forEach((el) => observer?.observe(el));
+      } else {
+        revealEls.forEach(reveal);
+      }
+
+      // Fallback: elemen yang sudah terlewati (mis. saat langsung melompat ke bawah)
+      // tetap ditampilkan, sehingga tidak ada konten yang tertinggal tersembunyi.
+      let ticking = false;
+      const sweep = () => {
+        ticking = false;
+        for (const el of revealEls) {
+          if (el.classList.contains('is-visible')) continue;
+          if (el.getBoundingClientRect().top < window.innerHeight - 40) reveal(el);
+        }
+      };
+      const requestSweep = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(sweep);
+      };
+      window.addEventListener('scroll', requestSweep, { passive: true });
+      window.addEventListener('resize', requestSweep, { passive: true });
+      sweep();
+
+      // Bayangan navbar saat halaman di-scroll.
+      const nav = document.getElementById('site-nav');
+      const syncNav = () => {
+        if (nav) nav.dataset.scrolled = window.scrollY > 12 ? 'true' : 'false';
+      };
+      syncNav();
+      window.addEventListener('scroll', syncNav, { passive: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+---
+import BrandIcon from './ui/BrandIcon.astro';
+import UiIcon from './ui/Icon.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { site } from '../data/site';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container-page">
+    <div
+      class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-8 sm:p-12 lg:p-16"
+      data-reveal
+    >
+      <div class="glow-blob -right-20 -top-20 h-64 w-64 bg-neon-violet/30"></div>
+      <div class="glow-blob -bottom-24 -left-16 h-64 w-64 bg-neon-cyan/25"></div>
+
+      <div class="relative mx-auto max-w-2xl text-center">
+        <p class="eyebrow justify-center">
+          <UiIcon name="send" class="h-4 w-4" />
+          {t('contact.eyebrow')}
+        </p>
+        <h2 id="contact-title" class="section-title">{t('contact.title')}</h2>
+        <p class="section-lead mx-auto">{t('contact.description')}</p>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={`mailto:${site.email}`} class="btn-primary w-full sm:w-auto">
+            <UiIcon name="mail" class="h-4 w-4" />
+            {t('contact.email')}
+          </a>
+          <button
+            type="button"
+            id="copy-email"
+            data-email={site.email}
+            data-label-copy={t('contact.copy')}
+            data-label-copied={t('contact.copied')}
+            class="btn-ghost w-full sm:w-auto"
+          >
+            <UiIcon name="copy" class="h-4 w-4" />
+            <span id="copy-label">{t('contact.copy')}</span>
+          </button>
+        </div>
+
+        <p class="mt-9 text-[11px] uppercase tracking-[0.22em] text-slate-500">{t('contact.or')}</p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+          {
+            site.socials.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition hover:-translate-y-0.5 hover:border-neon-cyan/50 hover:text-neon-cyan"
+              >
+                <BrandIcon name={social.icon} class="h-4 w-4" />
+                {social.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const button = document.getElementById('copy-email');
+  const label = document.getElementById('copy-label');
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Lanjut ke fallback di bawah.
+    }
+
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-9999px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  button?.addEventListener('click', async () => {
+    const email = button.getAttribute('data-email');
+    if (!email || !label) return;
+
+    const original = button.getAttribute('data-label-copy') ?? label.textContent ?? '';
+    const copied = button.getAttribute('data-label-copied') ?? original;
+
+    if (await copyText(email)) {
+      label.textContent = copied;
+      window.setTimeout(() => {
+        label.textContent = original;
+      }, 2000);
+    } else {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

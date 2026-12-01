@@ -1,0 +1,14 @@
+# Normalisasi teks
+* text=auto eol=lf
+
+# File biner — jangan diubah line ending-nya
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.zip binary
