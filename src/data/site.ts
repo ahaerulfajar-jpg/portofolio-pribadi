@@ -3,16 +3,18 @@ import type { Lang } from '../i18n/ui';
 type Localized = Record<Lang, string>;
 
 export const site = {
-  name: 'Nama Anda',
-  initials: 'NA',
+  name: 'A. Haerul Fajar S.',
+  initials: 'AH',
   role: {
-    id: 'Frontend Developer',
-    en: 'Frontend Developer',
+    id: 'Web Developer',
+    en: 'Web Developer',
   } as Localized,
-  email: 'hello@example.com',
+  email: 'ahaerulfajar@gmail.com',
+  phone: '+62 859-5649-7546',
+  whatsapp: 'https://wa.me/6285956497546',
   location: {
-    id: 'Jakarta, Indonesia',
-    en: 'Jakarta, Indonesia',
+    id: 'Sinjai Selatan, Sulawesi Selatan',
+    en: 'South Sinjai, South Sulawesi, Indonesia',
   } as Localized,
   availability: {
     id: 'Terbuka untuk peluang baru',
@@ -22,23 +24,16 @@ export const site = {
   socials: [
     {
       label: 'GitHub',
-      href: 'https://github.com/username',
+      href: 'https://github.com/ahaerulfajar-jpg',
       icon: 'simple-icons:github',
-    },
-    {
-      label: 'LinkedIn',
-      href: 'https://linkedin.com/in/username',
-      icon: 'simple-icons:linkedin',
-    },
-    {
-      label: 'Instagram',
-      href: 'https://instagram.com/username',
-      icon: 'simple-icons:instagram',
     },
   ],
   stats: {
-    projects: 12,
-    years: 3,
-    tech: 15,
+    projects: 2,
+    gpa: {
+      id: '3,57',
+      en: '3.57',
+    } as Localized,
+    tech: 8,
   },
 };

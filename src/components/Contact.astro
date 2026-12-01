@@ -41,7 +41,25 @@ const t = useTranslations(lang);
             <UiIcon name="copy" class="h-4 w-4" />
             <span id="copy-label">{t('contact.copy')}</span>
           </button>
+          <a
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-ghost w-full sm:w-auto"
+          >
+            <BrandIcon name="simple-icons:whatsapp" class="h-4 w-4 text-emerald-400" />
+            {t('contact.whatsapp')}
+          </a>
         </div>
+
+        <a
+          href={site.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-block text-sm text-slate-500 transition hover:text-neon-cyan"
+        >
+          {site.phone}
+        </a>
 
         <p class="mt-9 text-[11px] uppercase tracking-[0.22em] text-slate-500">{t('contact.or')}</p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">

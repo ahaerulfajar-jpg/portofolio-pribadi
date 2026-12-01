@@ -5,77 +5,50 @@ type Localized = Record<Lang, string>;
 export type Project = {
   slug: string;
   title: Localized;
+  org: Localized;
   description: Localized;
   tags: string[];
   year: string;
-  demo: string;
-  repo: string;
+  demo?: string;
+  repo?: string;
   cover: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: 'neon-dashboard',
+    slug: 'rental-mobil-simpati-trans',
     title: {
-      id: 'Neon Dashboard',
-      en: 'Neon Dashboard',
+      id: 'Website Rental Mobil',
+      en: 'Car Rental Website',
+    },
+    org: {
+      id: 'CV. Simpati Trans Makassar',
+      en: 'CV. Simpati Trans Makassar',
     },
     description: {
-      id: 'Dashboard analitik real-time dengan grafik interaktif, mode gelap, dan tata letak yang sepenuhnya responsif.',
-      en: 'A real-time analytics dashboard with interactive charts, dark mode, and a fully responsive layout.',
+      id: 'Website profil perusahaan dan sistem operasional rental mobil dengan katalog armada yang responsif, serta backend untuk pengelolaan data kendaraan, administrasi layanan, dan monitoring operasional harian.',
+      en: 'A corporate profile and car rental operations website with a responsive fleet catalog, plus a backend for vehicle data, service administration, and daily operational monitoring.',
     },
-    tags: ['Astro', 'TypeScript', 'Chart.js'],
-    year: '2025',
-    demo: '#',
-    repo: '#',
-    cover: '/images/projects/neon-dashboard.svg',
+    tags: ['PHP 8', 'MySQL', 'Responsive UI'],
+    year: '2025–2026',
+    cover: '/images/projects/rental-mobil.svg',
   },
   {
-    slug: 'aurora-commerce',
+    slug: 'modul-pembelajaran-pjok',
     title: {
-      id: 'Aurora Commerce',
-      en: 'Aurora Commerce',
+      id: 'Website Modul Pembelajaran',
+      en: 'Learning Module Website',
+    },
+    org: {
+      id: 'UPT SPF SMP Negeri 47 Makassar',
+      en: 'UPT SPF SMP Negeri 47 Makassar',
     },
     description: {
-      id: 'Storefront e-commerce modern dengan checkout mulus, pencarian instan, dan skor performa Lighthouse 100.',
-      en: 'A modern e-commerce storefront with a seamless checkout, instant search, and a perfect Lighthouse performance score.',
+      id: 'Platform perpustakaan digital materi PJOK yang menyatukan modul ajar PDF dan video pembelajaran YouTube untuk siswa kelas VII–IX, dilengkapi panel admin dan guru.',
+      en: 'A digital library platform for PE learning materials that combines PDF teaching modules and YouTube videos for grades VII–IX, complete with admin and teacher panels.',
     },
-    tags: ['Next.js', 'Tailwind', 'Stripe'],
-    year: '2024',
-    demo: '#',
-    repo: '#',
-    cover: '/images/projects/aurora-commerce.svg',
-  },
-  {
-    slug: 'pulse-notes',
-    title: {
-      id: 'Pulse Notes',
-      en: 'Pulse Notes',
-    },
-    description: {
-      id: 'Aplikasi catatan markdown offline-first dengan pencarian cepat, tag, dan sinkronisasi lokal.',
-      en: 'An offline-first markdown note-taking app with fast search, tags, and local sync.',
-    },
-    tags: ['React', 'Vite', 'IndexedDB'],
-    year: '2024',
-    demo: '#',
-    repo: '#',
-    cover: '/images/projects/pulse-notes.svg',
-  },
-  {
-    slug: 'orbit-ui',
-    title: {
-      id: 'Orbit UI',
-      en: 'Orbit UI',
-    },
-    description: {
-      id: 'Design system dan pustaka komponen aksesibel dengan dokumentasi interaktif serta tema yang bisa dikustomisasi.',
-      en: 'An accessible design system and component library with interactive docs and customizable theming.',
-    },
-    tags: ['TypeScript', 'CSS', 'Storybook'],
-    year: '2023',
-    demo: '#',
-    repo: '#',
-    cover: '/images/projects/orbit-ui.svg',
+    tags: ['PHP', 'MySQL', 'PDF', 'YouTube'],
+    year: '2025–2026',
+    cover: '/images/projects/modul-pembelajaran.svg',
   },
 ];

@@ -33,6 +33,20 @@ const t = useTranslations(lang);
                 <dd class="ml-auto text-right text-slate-200">{site.location[lang]}</dd>
               </div>
               <div class="flex items-center gap-3">
+                <BrandIcon name="simple-icons:whatsapp" class="h-4 w-4 shrink-0 text-emerald-400" />
+                <dt class="text-slate-500">WhatsApp</dt>
+                <dd class="ml-auto text-right text-slate-200">
+                  <a
+                    href={site.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition hover:text-neon-cyan"
+                  >
+                    {site.phone}
+                  </a>
+                </dd>
+              </div>
+              <div class="flex items-center gap-3">
                 <span class="flex h-4 w-4 shrink-0 items-center justify-center">
                   <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
                 </span>
@@ -88,15 +102,15 @@ const t = useTranslations(lang);
               {t('stats.projects')}
             </dt>
             <dd class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-              {site.stats.projects}<span class="text-neon-cyan">+</span>
+              {site.stats.projects}
             </dd>
           </div>
           <div class="card p-4 sm:p-5">
             <dt class="text-[11px] uppercase tracking-wider text-slate-500 sm:text-xs">
-              {t('stats.years')}
+              {t('stats.gpa')}
             </dt>
             <dd class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-              {site.stats.years}<span class="text-neon-cyan">+</span>
+              {site.stats.gpa[lang]}
             </dd>
           </div>
           <div class="card p-4 sm:p-5">
@@ -104,7 +118,7 @@ const t = useTranslations(lang);
               {t('stats.tech')}
             </dt>
             <dd class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-              {site.stats.tech}<span class="text-neon-cyan">+</span>
+              {site.stats.tech}
             </dd>
           </div>
         </dl>

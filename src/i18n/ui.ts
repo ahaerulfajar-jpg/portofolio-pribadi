@@ -3,41 +3,41 @@ const id = {
   'nav.about': 'Tentang',
   'nav.projects': 'Proyek',
   'nav.skills': 'Keahlian',
-  'nav.experience': 'Pengalaman',
+  'nav.experience': 'Pendidikan',
   'nav.contact': 'Kontak',
   'nav.home': 'Beranda',
   'lang.switch': 'Ganti bahasa',
 
   // Hero
-  'hero.available': 'Terbuka untuk peluang baru',
+  'hero.available': 'Fresh graduate — terbuka untuk peluang',
   'hero.greeting': 'Halo, saya',
   'hero.intro':
-    'Saya membangun antarmuka web yang cepat, aksesibel, dan menyenangkan digunakan — dari ide hingga rilis.',
+    'Fresh graduate Teknik Informatika dan Komputer yang fokus pada pengembangan web. Saya membangun antarmuka yang responsif, fungsional, dan mudah digunakan — dari desain di Figma hingga implementasi dengan PHP dan MySQL.',
   'hero.viewProjects': 'Lihat Proyek',
   'hero.downloadCv': 'Unduh CV',
 
   // Tentang
   'about.eyebrow': 'Tentang Saya',
-  'about.title': 'Membangun pengalaman digital yang bermakna',
+  'about.title': 'Fresh graduate yang siap membangun web berdampak',
   'about.p1':
-    'Saya seorang frontend developer yang berfokus membangun antarmuka web yang cepat, aksesibel, dan nyaman digunakan. Saya senang mengubah desain menjadi kode yang rapi, serta mengeksplorasi animasi dan detail interaksi yang membuat produk terasa hidup.',
+    'Saya lulusan S1 Teknik Informatika dan Komputer Universitas Negeri Makassar dengan IPK 3,57. Selama kuliah saya mengerjakan proyek nyata: website katalog dan sistem operasional rental mobil untuk CV. Simpati Trans Makassar, serta platform modul pembelajaran digital untuk UPT SPF SMP Negeri 47 Makassar.',
   'about.p2':
-    'Saat ini saya terbuka untuk proyek freelance dan kolaborasi jangka panjang. Di luar coding, saya suka menulis catatan teknis dan bereksperimen dengan hal-hal baru di web.',
+    'Saya senang merancang antarmuka di Figma lalu mewujudkannya menjadi website yang rapi dan mudah dipakai. Saya terbuka untuk peluang kerja, magang, maupun proyek freelance di bidang pengembangan web.',
   'about.location': 'Lokasi',
   'about.status': 'Status',
   'about.focus': 'Fokus',
-  'about.focusValue': 'Frontend & UI Engineering',
+  'about.focusValue': 'Web Development & UI/UX',
 
   // Statistik
-  'stats.projects': 'Proyek selesai',
-  'stats.years': 'Tahun pengalaman',
-  'stats.tech': 'Teknologi dikuasai',
+  'stats.projects': 'Proyek nyata',
+  'stats.gpa': 'IPK',
+  'stats.tech': 'Teknologi & tools',
 
   // Proyek
   'projects.eyebrow': 'Portofolio',
   'projects.title': 'Proyek pilihan',
   'projects.description':
-    'Beberapa karya yang saya banggakan — dari aplikasi web hingga design system.',
+    'Dua proyek nyata yang saya kembangkan untuk institusi pendidikan dan dunia usaha.',
   'projects.demo': 'Live Demo',
   'projects.repo': 'Source Code',
 
@@ -45,22 +45,24 @@ const id = {
   'skills.eyebrow': 'Keahlian',
   'skills.title': 'Teknologi yang saya gunakan',
   'skills.description':
-    'Perangkat yang saya pakai sehari-hari untuk merancang dan membangun produk web.',
+    'Perangkat yang saya gunakan sehari-hari untuk merancang dan membangun website.',
 
   // Pengalaman
   'experience.eyebrow': 'Perjalanan',
-  'experience.title': 'Pengalaman & Pendidikan',
-  'experience.description': 'Jejak langkah profesional dan akademik saya.',
+  'experience.title': 'Pendidikan & Sertifikasi',
+  'experience.description': 'Latar belakang akademik dan sertifikasi yang mendukung pekerjaan saya.',
   'experience.work': 'Kerja',
   'experience.education': 'Pendidikan',
+  'experience.certification': 'Sertifikasi',
   'experience.present': 'Sekarang',
 
   // Kontak
   'contact.eyebrow': 'Kontak',
   'contact.title': 'Mari bekerja sama',
   'contact.description':
-    'Punya ide proyek, peluang kerja, atau sekadar ingin menyapa? Kotak masuk saya selalu terbuka. Saya biasanya membalas dalam 1–2 hari kerja.',
+    'Punya proyek, peluang kerja, atau ingin berdiskusi? Kirim email atau WhatsApp — saya biasanya membalas dalam 1–2 hari kerja.',
   'contact.email': 'Kirim Email',
+  'contact.whatsapp': 'WhatsApp',
   'contact.copy': 'Salin email',
   'contact.copied': 'Email disalin!',
   'contact.or': 'Atau temukan saya di',
@@ -76,9 +78,9 @@ const id = {
   'a11y.closeMenu': 'Tutup menu',
 
   // Meta
-  'meta.title': 'Portofolio — Frontend Developer',
+  'meta.title': 'A. Haerul Fajar S. — Web Developer',
   'meta.description':
-    'Portofolio pribadi seorang frontend developer: proyek, keahlian, dan pengalaman membangun antarmuka web yang cepat dan aksesibel.',
+    'Portofolio A. Haerul Fajar S., fresh graduate Teknik Informatika dan Komputer UNM yang berfokus pada pengembangan web dengan PHP, MySQL, dan UI/UX.',
 
   // 404
   'notfound.title': 'Halaman tidak ditemukan',
@@ -91,64 +93,65 @@ const en: typeof id = {
   'nav.about': 'About',
   'nav.projects': 'Projects',
   'nav.skills': 'Skills',
-  'nav.experience': 'Experience',
+  'nav.experience': 'Education',
   'nav.contact': 'Contact',
   'nav.home': 'Home',
   'lang.switch': 'Switch language',
 
   // Hero
-  'hero.available': 'Open to new opportunities',
+  'hero.available': 'Fresh graduate — open to opportunities',
   'hero.greeting': "Hi, I'm",
   'hero.intro':
-    'I build fast, accessible, and delightful web interfaces — from idea to launch.',
+    'A fresh Informatics & Computer Engineering graduate focused on web development. I build responsive, functional, and easy-to-use interfaces — from Figma designs to implementation with PHP and MySQL.',
   'hero.viewProjects': 'View Projects',
   'hero.downloadCv': 'Download CV',
 
   // About
   'about.eyebrow': 'About Me',
-  'about.title': 'Building digital experiences that matter',
+  'about.title': 'A fresh graduate ready to build impactful web experiences',
   'about.p1':
-    "I'm a frontend developer focused on building fast, accessible, and comfortable web interfaces. I love turning designs into clean code and exploring the animation and interaction details that make a product feel alive.",
+    'I graduated from Universitas Negeri Makassar with a degree in Informatics & Computer Engineering and a GPA of 3.57. During my studies I worked on real projects: a fleet catalog and car rental operations system for CV. Simpati Trans Makassar, and a digital learning module platform for UPT SPF SMP Negeri 47 Makassar.',
   'about.p2':
-    "I'm currently open to freelance projects and long-term collaborations. Outside of coding, I enjoy writing technical notes and experimenting with new things on the web.",
+    "I enjoy designing interfaces in Figma and turning them into clean, easy-to-use websites. I'm open to full-time roles, internships, and freelance web development projects.",
   'about.location': 'Location',
   'about.status': 'Status',
   'about.focus': 'Focus',
-  'about.focusValue': 'Frontend & UI Engineering',
+  'about.focusValue': 'Web Development & UI/UX',
 
   // Stats
-  'stats.projects': 'Projects shipped',
-  'stats.years': 'Years of experience',
-  'stats.tech': 'Technologies mastered',
+  'stats.projects': 'Real projects',
+  'stats.gpa': 'GPA',
+  'stats.tech': 'Technologies & tools',
 
   // Projects
   'projects.eyebrow': 'Portfolio',
   'projects.title': 'Selected projects',
   'projects.description':
-    "A few pieces I'm proud of — from web applications to design systems.",
+    'Two real projects I built for an educational institution and a business.',
   'projects.demo': 'Live Demo',
   'projects.repo': 'Source Code',
 
   // Skills
   'skills.eyebrow': 'Skills',
   'skills.title': 'Technologies I work with',
-  'skills.description':
-    'The toolkit I use every day to design and build web products.',
+  'skills.description': 'The tools I use every day to design and build websites.',
 
   // Experience
   'experience.eyebrow': 'Journey',
-  'experience.title': 'Experience & Education',
-  'experience.description': 'My professional and academic track record.',
+  'experience.title': 'Education & Certification',
+  'experience.description': 'The academic background and certification behind my work.',
   'experience.work': 'Work',
   'experience.education': 'Education',
+  'experience.certification': 'Certification',
   'experience.present': 'Present',
 
   // Contact
   'contact.eyebrow': 'Contact',
   'contact.title': "Let's work together",
   'contact.description':
-    'Have a project idea, a job opportunity, or just want to say hi? My inbox is always open. I usually reply within 1–2 business days.',
+    'Have a project, a job opportunity, or just want to talk? Send an email or a WhatsApp message — I usually reply within 1–2 business days.',
   'contact.email': 'Send Email',
+  'contact.whatsapp': 'WhatsApp',
   'contact.copy': 'Copy email',
   'contact.copied': 'Email copied!',
   'contact.or': 'Or find me on',
@@ -164,9 +167,9 @@ const en: typeof id = {
   'a11y.closeMenu': 'Close menu',
 
   // Meta
-  'meta.title': 'Portfolio — Frontend Developer',
+  'meta.title': 'A. Haerul Fajar S. — Web Developer',
   'meta.description':
-    'Personal portfolio of a frontend developer: projects, skills, and experience building fast and accessible web interfaces.',
+    'Portfolio of A. Haerul Fajar S., a fresh Informatics & Computer Engineering graduate from UNM focused on web development with PHP, MySQL, and UI/UX.',
 
   // 404
   'notfound.title': 'Page not found',
