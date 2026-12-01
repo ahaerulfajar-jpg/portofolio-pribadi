@@ -16,15 +16,13 @@ const height = icon?.height ?? icons.height ?? 24;
 const body = icon?.body ?? '';
 ---
 
-{
-  body && (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox={`0 0 ${width} ${height}`}
-      fill="currentColor"
-      class={className}
-      aria-hidden="true"
-      set:html={body}
-    />
-  )
-}
+{body && (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={`0 0 ${width} ${height}`}
+    fill="currentColor"
+    class={className}
+    aria-hidden="true"
+    set:html={body}
+  />
+)}

@@ -50,7 +50,8 @@ const id = {
   // Pengalaman
   'experience.eyebrow': 'Perjalanan',
   'experience.title': 'Pendidikan & Sertifikasi',
-  'experience.description': 'Latar belakang akademik dan sertifikasi yang mendukung pekerjaan saya.',
+  'experience.description':
+    'Latar belakang akademik dan sertifikasi yang mendukung pekerjaan saya.',
   'experience.work': 'Kerja',
   'experience.education': 'Pendidikan',
   'experience.certification': 'Sertifikasi',

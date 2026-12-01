@@ -1,0 +1,18 @@
+# Hasil build
+dist/
+.output/
+.astro/
+
+# Dependensi
+node_modules/
+
+# Aset biner & publik (gambar, PDF, dsb.)
+public/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Lockfile
+package-lock.json

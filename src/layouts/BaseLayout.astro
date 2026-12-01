@@ -46,7 +46,9 @@ const homeEn = new URL('/en/', base);
     <meta name="twitter:image" content={ogImage.href} />
   </head>
   <body class="min-h-screen overflow-x-hidden">
-    <a href="#main" class="skip-link">{t('a11y.skip')}</a>
+    <a href="#main" class="skip-link">
+      {t('a11y.skip')}
+    </a>
     <slot />
 
     <script>

@@ -18,9 +18,7 @@ const t = useTranslations(lang);
           <div class="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-neon-cyan/10 blur-3xl"></div>
 
           <div class="relative">
-            <div
-              class="grid h-20 w-20 place-items-center rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet font-display text-2xl font-bold text-ink shadow-lg shadow-neon-violet/20"
-            >
+            <div class="grid h-20 w-20 place-items-center rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet font-display text-2xl font-bold text-ink shadow-lg shadow-neon-violet/20">
               {site.initials}
             </div>
             <h3 class="mt-5 font-display text-xl font-semibold text-white">{site.name}</h3>
@@ -63,20 +61,18 @@ const t = useTranslations(lang);
             </dl>
 
             <div class="mt-6 flex items-center gap-2 border-t border-white/10 pt-5">
-              {
-                site.socials.map((social) => (
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link h-9 w-9"
-                    aria-label={social.label}
-                    title={social.label}
-                  >
-                    <BrandIcon name={social.icon} class="h-4 w-4" />
-                  </a>
-                ))
-              }
+              {site.socials.map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link h-9 w-9"
+                  aria-label={social.label}
+                  title={social.label}
+                >
+                  <BrandIcon name={social.icon} class="h-4 w-4" />
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -89,7 +85,9 @@ const t = useTranslations(lang);
             <UiIcon name="sparkles" class="h-4 w-4" />
             {t('about.eyebrow')}
           </p>
-          <h2 id="about-title" class="section-title">{t('about.title')}</h2>
+          <h2 id="about-title" class="section-title">
+            {t('about.title')}
+          </h2>
           <div class="mt-5 space-y-4 text-base leading-relaxed text-slate-400">
             <p>{t('about.p1')}</p>
             <p>{t('about.p2')}</p>

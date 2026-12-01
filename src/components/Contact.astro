@@ -22,7 +22,9 @@ const t = useTranslations(lang);
           <UiIcon name="send" class="h-4 w-4" />
           {t('contact.eyebrow')}
         </p>
-        <h2 id="contact-title" class="section-title">{t('contact.title')}</h2>
+        <h2 id="contact-title" class="section-title">
+          {t('contact.title')}
+        </h2>
         <p class="section-lead mx-auto">{t('contact.description')}</p>
 
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -63,19 +65,17 @@ const t = useTranslations(lang);
 
         <p class="mt-9 text-[11px] uppercase tracking-[0.22em] text-slate-500">{t('contact.or')}</p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-          {
-            site.socials.map((social) => (
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition hover:-translate-y-0.5 hover:border-neon-cyan/50 hover:text-neon-cyan"
-              >
-                <BrandIcon name={social.icon} class="h-4 w-4" />
-                {social.label}
-              </a>
-            ))
-          }
+          {site.socials.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition hover:-translate-y-0.5 hover:border-neon-cyan/50 hover:text-neon-cyan"
+            >
+              <BrandIcon name={social.icon} class="h-4 w-4" />
+              {social.label}
+            </a>
+          ))}
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ Website portofolio pribadi satu halaman dengan dua bahasa (Indonesia & Inggris),
 ## ✨ Fitur
 
 - **Bilingual** — `/` (Indonesia) dan `/en/` (Inggris) dengan tombol switch bahasa.
-- **Section lengkap** — Hero, Tentang, Proyek, Keahlian, Pengalaman & Pendidikan, Kontak.
+- **Section lengkap** — Hero, Tentang, Proyek, Keahlian, Pendidikan & Sertifikasi, Kontak.
 - **Dark modern** — gradient neon cyan→violet, glass card, grid dekoratif.
 - **Animasi halus** — reveal on scroll, floating chips, hover effects.
 - **Aksesibel** — semantic HTML, skip link, focus ring, `prefers-reduced-motion`.
@@ -27,21 +27,25 @@ npm run dev      # http://localhost:4321
 Perintah lain:
 
 ```bash
-npm run build     # build ke folder dist/
-npm run preview   # preview hasil build
+npm run build        # build ke folder dist/
+npm run preview      # preview hasil build
+npm run format       # rapikan format seluruh kode (Prettier)
+npm run format:check # cek apakah format sudah rapi
 ```
 
 ## 🗂️ Struktur
 
 ```
 ├── astro.config.mjs        # konfigurasi Astro + i18n + domain
+├── .prettierrc.json        # aturan format kode
+├── .prettierignore         # file yang tidak perlu diformat
 ├── public/
-│   ├── cv.pdf              # CV (placeholder, ganti!)
+│   ├── cv.pdf              # CV asli yang bisa diunduh
 │   ├── favicon.svg
 │   ├── og-image.png
-│   └── images/projects/    # sampul proyek (SVG)
+│   └── images/projects/    # sampul proyek (WebP/SVG)
 ├── scripts/
-│   └── generate-assets.mjs # generate ulang og-image.png & cv.pdf placeholder
+│   └── generate-assets.mjs # generate ulang og-image.png
 └── src/
     ├── components/         # Navbar, Hero, About, Projects, dll.
     ├── data/
@@ -65,16 +69,30 @@ npm run preview   # preview hasil build
 1. **Identitas & kontak** — edit `src/data/site.ts`
    (nama, inisial, role, email, lokasi, sosial, statistik).
 2. **Proyek** — edit `src/data/projects.ts`, lalu ganti gambar di
-   `public/images/projects/` (rasio 8:5, mis. 800×500).
+   `public/images/projects/` (rasio 8:5, mis. 1200×750). Isi `demo` atau
+   `repo` untuk menampilkan tombol tautan di kartu proyek.
 3. **Keahlian** — edit `src/data/skills.ts`. Ikon memakai
    [Simple Icons](https://simpleicons.org/) lewat `@iconify-json/simple-icons`.
-4. **Pengalaman & pendidikan** — edit `src/data/experience.ts`.
+4. **Pendidikan & sertifikasi** — edit `src/data/experience.ts`.
 5. **Teks & terjemahan** — edit `src/i18n/ui.ts`.
-6. **CV** — ganti `public/cv.pdf` dengan CV asli Anda.
+6. **CV** — ganti `public/cv.pdf` jika CV Anda diperbarui.
 7. **Domain** — ganti `site` di `astro.config.mjs` dengan domain final
    agar canonical/OG tags benar.
 8. **OG image** — ganti `public/og-image.png` atau jalankan
    `node scripts/generate-assets.mjs` (ukuran ideal 1200×630).
+
+## 🧹 Format Kode
+
+Seluruh kode dirapikan dengan [Prettier](https://prettier.io/) dan
+`prettier-plugin-astro`. Aturannya ada di `.prettierrc.json`.
+
+```bash
+npm run format        # tulis ulang semua file dengan format rapi
+npm run format:check  # hanya memeriksa, tanpa mengubah file
+```
+
+File hasil build (`dist/`), dependensi, dan aset biner (gambar/PDF) dilewati
+melalui `.prettierignore`, jadi aman dijalankan kapan saja.
 
 ## 🌐 Rute
 
