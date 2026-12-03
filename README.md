@@ -6,8 +6,8 @@ Website portofolio pribadi satu halaman dengan dua bahasa (Indonesia & Inggris),
 
 - **Bilingual** — `/` (Indonesia) dan `/en/` (Inggris) dengan tombol switch bahasa.
 - **Section lengkap** — Hero, Tentang, Proyek, Keahlian, Pendidikan & Sertifikasi, Kontak.
-- **Dark modern** — gradient neon cyan→violet, glass card, grid dekoratif.
-- **Foto profil** — portrait arch dengan neon disc, chip mengambang, dan cutout transparan.
+- **Dark modern** — gradient navy/teal→violet, glass card, grid dekoratif.
+- **Foto profil** — portrait cutout di depan mockup code editor, chip mengambang, dan aksen neon.
 - **Animasi halus** — reveal on scroll, floating chips, hover effects.
 - **Aksesibel** — semantic HTML, skip link, focus ring, `prefers-reduced-motion`.
 - **SEO-ready** — meta tags, Open Graph, Twitter Card, hreflang, canonical.
@@ -108,7 +108,7 @@ npm run format:check # cek apakah format sudah rapi
 - Sumber asli ada di `haerul fajar.png`. Jalankan
   `node scripts/generate-assets.mjs` untuk memotong bagian dada ke atas
   (crop 3:4) lalu membuat ketiga file di atas.
-- Frame arch, neon disc, dan chip diatur di `src/components/Hero.astro`.
+- Mockup code editor, glow, dan chip diatur di `src/components/Hero.astro`.
 - Kartu kode `developer.ts` ada di section Tentang (`src/components/About.astro`).
 
 ## 🧹 Format Kode

@@ -17,7 +17,7 @@ const links = [
 ---
 
 <header class="fixed inset-x-0 top-0 z-50">
-  <nav id="site-nav" class="border-b border-white/10 bg-ink py-2.5" aria-label={t('nav.home')}>
+  <nav id="site-nav" class="border-b border-transparent py-2.5" aria-label={t('nav.home')}>
     <div class="container-page flex items-center justify-between gap-3">
       <a href={localizedPath(lang)} class="group flex items-center" aria-label={site.name}>
         <img
@@ -42,7 +42,7 @@ const links = [
       <div class="flex items-center gap-2">
         <a
           href={otherHref}
-          class="group flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-semibold tracking-wider transition hover:border-white/25"
+          class="group flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold tracking-wider transition hover:border-white/25"
           aria-label={t('lang.switch')}
           hreflang={isId ? 'en' : 'id'}
         >
@@ -54,7 +54,7 @@ const links = [
 
         <a
           href="#contact"
-          class="hidden rounded-xl bg-gradient-to-r from-neon-cyan to-neon-violet px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110 md:inline-flex"
+          class="hidden rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110 md:inline-flex"
         >
           {t('nav.contact')}
         </a>
@@ -62,7 +62,7 @@ const links = [
         <button
           type="button"
           id="menu-toggle"
-          class="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-slate-300 transition hover:border-white/25 hover:text-white md:hidden"
+          class="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-white/25 hover:text-white md:hidden"
           aria-label={t('a11y.openMenu')}
           aria-controls="mobile-menu"
           aria-expanded="false"
@@ -81,7 +81,7 @@ const links = [
   <div class="container-page">
     <div
       id="mobile-menu"
-      class="mt-2 hidden overflow-hidden rounded-2xl border border-white/10 bg-ink-soft/95 p-2 shadow-2xl shadow-black/60 backdrop-blur-xl md:hidden"
+      class="mt-2 hidden overflow-hidden rounded-2xl border border-white/10 bg-ink-soft/90 p-2 shadow-2xl shadow-black/60 backdrop-blur-xl md:hidden"
     >
       <ul class="flex flex-col">
         {links.map((link) => (

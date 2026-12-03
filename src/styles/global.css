@@ -6,8 +6,8 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #08080c;
-  --color-ink-soft: #0d0d15;
+  --color-ink: #070c12;
+  --color-ink-soft: #0b1220;
   --color-neon-cyan: #22d3ee;
   --color-neon-violet: #a855f7;
   --color-neon-pink: #f472b6;
@@ -28,8 +28,10 @@
     color: #cbd5e1;
     font-family: var(--font-sans);
     background-image:
-      radial-gradient(60rem 60rem at 85% -10%, rgba(168, 85, 247, 0.13), transparent 60%),
-      radial-gradient(50rem 50rem at 0% 5%, rgba(34, 211, 238, 0.09), transparent 55%);
+      linear-gradient(145deg, rgba(13, 27, 29, 0.55) 0%, transparent 38%),
+      radial-gradient(65rem 60rem at 100% -10%, rgba(168, 85, 247, 0.16), transparent 62%),
+      radial-gradient(55rem 55rem at 0% 8%, rgba(34, 211, 238, 0.11), transparent 58%),
+      radial-gradient(40rem 40rem at 45% 100%, rgba(13, 148, 136, 0.08), transparent 65%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -64,12 +66,12 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #08080c;
+    background: var(--color-ink);
   }
   ::-webkit-scrollbar-thumb {
-    background: #26263a;
+    background: #24303a;
     border-radius: 9999px;
-    border: 2px solid #08080c;
+    border: 2px solid var(--color-ink);
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #3b3b57;
@@ -98,12 +100,7 @@
   }
 
   .card {
-    @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm;
-  }
-
-  /* Frame foto profil di Hero: lengkung di atas, sudut membulat di bawah. */
-  .arch-frame {
-    border-radius: 999px 999px 28px 28px;
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.035] backdrop-blur-sm;
   }
 
   .badge {
@@ -172,7 +169,7 @@
   }
 
   .nav-link {
-    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/[0.06] hover:text-white;
+    @apply rounded-full px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/[0.06] hover:text-white;
   }
 
   .text-gradient {
@@ -180,19 +177,19 @@
   }
 
   .social-link {
-    @apply grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:border-neon-cyan/50 hover:text-neon-cyan;
+    @apply grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.035] text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:border-neon-cyan/50 hover:text-neon-cyan;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-neon-cyan to-neon-violet px-5 py-3 text-sm font-semibold text-ink shadow-[0_0_30px_-10px_rgba(34,211,238,0.8)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_40px_-6px_rgba(168,85,247,0.75)] hover:brightness-110;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet px-5 py-3 text-sm font-semibold text-ink shadow-[0_0_30px_-10px_rgba(34,211,238,0.8)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_40px_-6px_rgba(168,85,247,0.75)] hover:brightness-110;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.02] px-5 py-3 text-sm font-semibold text-slate-200 transition duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.06] hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-5 py-3 text-sm font-semibold text-slate-200 transition duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.06] hover:text-white;
   }
 }
 
@@ -215,6 +212,12 @@
   pointer-events: none;
 }
 
+/* Meleburkan potongan foto ke latar di bagian bawah. */
+.portrait-fade {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 14%);
+}
+
 .skip-link {
   position: fixed;
   left: 1rem;
@@ -234,15 +237,20 @@
 }
 
 #site-nav {
+  background-color: transparent;
+  border-color: transparent;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    backdrop-filter 0.3s ease;
 }
 #site-nav[data-scrolled='true'] {
-  background-color: var(--color-ink);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 30px -24px rgba(0, 0, 0, 0.9);
+  background-color: rgba(7, 12, 18, 0.78);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px -28px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 [data-reveal] {
