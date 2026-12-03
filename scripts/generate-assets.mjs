@@ -88,13 +88,26 @@ if (!portraitSource) {
 
 await mkdir(portraitDir, { recursive: true });
 
+// Crop 3:4 upper-body: kepala sampai dada, mempertahankan dasi dan jas.
+const sourceMeta = await sharp(portraitSource).metadata();
+const sourceWidth = sourceMeta.width ?? 1142;
+const sourceHeight = sourceMeta.height ?? 1600;
+const cropWidth = Math.round(sourceWidth * 0.86);
+const cropHeight = Math.round((cropWidth * 4) / 3);
+const crop = {
+  left: Math.round((sourceWidth - cropWidth) / 2),
+  top: Math.round(sourceHeight * 0.03),
+  width: cropWidth,
+  height: cropHeight,
+};
+
 for (const [width, filename, format] of [
   [900, 'portrait.webp', 'webp'],
   [600, 'portrait-600.webp', 'webp'],
   [900, 'portrait.png', 'png'],
 ]) {
   let pipeline = sharp(portraitSource)
-    .extract({ left: 277, top: 0, width: 600, height: 800 })
+    .extract(crop)
     .resize(width, Math.round((width * 4) / 3), { fit: 'fill' });
   pipeline =
     format === 'png' ? pipeline.png({ compressionLevel: 9 }) : pipeline.webp({ quality: 88 });
