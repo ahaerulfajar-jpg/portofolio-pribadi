@@ -55,6 +55,7 @@ const id = {
   'experience.work': 'Kerja',
   'experience.education': 'Pendidikan',
   'experience.certification': 'Sertifikasi',
+  'experience.viewCertificate': 'Lihat sertifikat',
   'experience.present': 'Sekarang',
 
   // Kontak
@@ -144,6 +145,7 @@ const en: typeof id = {
   'experience.work': 'Work',
   'experience.education': 'Education',
   'experience.certification': 'Certification',
+  'experience.viewCertificate': 'View certificate',
   'experience.present': 'Present',
 
   // Contact

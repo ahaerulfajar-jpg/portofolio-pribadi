@@ -10,6 +10,9 @@ export type TimelineItem = {
   title: Localized;
   org: Localized;
   description: Localized;
+  credentialId?: string;
+  result?: Localized;
+  file?: string;
 };
 
 export const timeline: TimelineItem[] = [
@@ -31,18 +34,24 @@ export const timeline: TimelineItem[] = [
   },
   {
     type: 'certification',
-    period: { id: 'Agustus 2026', en: 'August 2026' },
+    period: { id: '31 Agustus 2026', en: 'August 31, 2026' },
     title: {
-      id: 'TOEFL (Test of English as a Foreign Language)',
-      en: 'TOEFL (Test of English as a Foreign Language)',
+      id: 'GEEPT (Golden English English Proficiency Test)',
+      en: 'GEEPT (Golden English English Proficiency Test)',
     },
     org: {
       id: 'Golden English',
       en: 'Golden English',
     },
     description: {
-      id: 'Sertifikasi kemampuan bahasa Inggris untuk mendukung komunikasi profesional dan kerja tim lintas bahasa.',
-      en: 'English proficiency certification supporting professional communication and cross-language teamwork.',
+      id: 'Sertifikasi kemampuan bahasa Inggris sebagai bukti komunikasi profesional. Total skor 520 (Section 1: 35, Section 2: 58, Section 3: 63) dan berlaku hingga 31 Agustus 2027.',
+      en: 'English proficiency certification demonstrating professional communication. Total score 520 (Section 1: 35, Section 2: 58, Section 3: 63), valid until August 31, 2027.',
     },
+    credentialId: 'GE.EPT.02B.80641',
+    result: {
+      id: 'Total 520 · S1 35 · S2 58 · S3 63',
+      en: 'Total 520 · S1 35 · S2 58 · S3 63',
+    },
+    file: '/certificates/GEEPT_Certificate.pdf',
   },
 ];

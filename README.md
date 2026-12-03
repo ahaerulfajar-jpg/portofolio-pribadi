@@ -79,7 +79,9 @@ npm run format:check # cek apakah format sudah rapi
    `repo` untuk menampilkan tombol tautan di kartu proyek.
 3. **Keahlian** — edit `src/data/skills.ts`. Ikon memakai
    [Simple Icons](https://simpleicons.org/) lewat `@iconify-json/simple-icons`.
-4. **Pendidikan & sertifikasi** — edit `src/data/experience.ts`.
+4. **Pendidikan & sertifikasi** — edit `src/data/experience.ts`. File PDF
+   sertifikat disimpan di `public/certificates/`, lalu isi `file`,
+   `credentialId`, dan `result` pada entri terkait.
 5. **Teks & terjemahan** — edit `src/i18n/ui.ts`.
 6. **CV** — ganti `public/cv.pdf` jika CV Anda diperbarui.
 7. **Domain** — ganti `site` di `astro.config.mjs` dengan domain final
