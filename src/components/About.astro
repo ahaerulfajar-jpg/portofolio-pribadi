@@ -18,14 +18,25 @@ const t = useTranslations(lang);
           <div class="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-neon-cyan/10 blur-3xl"></div>
 
           <div class="relative flex h-full flex-col">
-            <img
-              src="/images/brand/logo.webp"
-              alt={site.name}
-              width="80"
-              height="80"
-              class="h-20 w-20 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,0.35)]"
-            />
-            <h3 class="mt-5 font-display text-xl font-semibold text-white">{site.name}</h3>
+            <div class="relative h-24 w-24">
+              <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-neon-cyan/50 via-transparent to-neon-violet/50 blur-[2px]"></div>
+              <img
+                src={site.photo.src}
+                srcset={site.photo.srcset}
+                sizes="96px"
+                alt={site.name}
+                width="96"
+                height="96"
+                loading="lazy"
+                decoding="async"
+                class="relative h-24 w-24 rounded-full border border-white/10 object-cover object-top"
+              />
+              <span class="absolute -bottom-1.5 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-emerald-400/30 bg-ink px-2 py-0.5 text-[10px] font-medium text-emerald-300 shadow-lg">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                {t('about.availableShort')}
+              </span>
+            </div>
+            <h3 class="mt-7 font-display text-xl font-semibold text-white">{site.name}</h3>
             <p class="text-sm text-slate-400">{site.role[lang]}</p>
 
             <dl class="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
@@ -48,21 +59,55 @@ const t = useTranslations(lang);
                   </a>
                 </dd>
               </div>
-              <div class="flex items-center gap-3">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center">
-                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                </span>
-                <dt class="text-slate-500">{t('about.status')}</dt>
-                <dd class="ml-auto flex items-center gap-1.5 text-right text-emerald-300">
-                  {site.availability[lang]}
-                </dd>
-              </div>
-              <div class="flex items-center gap-3">
-                <UiIcon name="code" class="h-4 w-4 shrink-0 text-neon-cyan" />
-                <dt class="text-slate-500">{t('about.focus')}</dt>
-                <dd class="ml-auto text-right text-slate-200">{t('about.focusValue')}</dd>
-              </div>
             </dl>
+
+            <!-- Saat ini / Now -->
+            <div class="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+              <p class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                <UiIcon name="sparkles" class="h-3.5 w-3.5 text-neon-cyan" />
+                {t('about.now')}
+              </p>
+              <ul class="mt-3 space-y-3 text-xs">
+                <li class="flex gap-2.5">
+                  <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.03] text-neon-cyan">
+                    <UiIcon name="code" class="h-3.5 w-3.5" />
+                  </span>
+                  <div>
+                    <span class="block text-slate-500">{t('about.building')}</span>
+                    <span class="text-slate-200">{site.now.building[lang]}</span>
+                  </div>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.03] text-neon-violet">
+                    <UiIcon name="sparkles" class="h-3.5 w-3.5" />
+                  </span>
+                  <div>
+                    <span class="block text-slate-500">{t('about.learning')}</span>
+                    <div class="mt-1.5 flex flex-wrap gap-1.5">
+                      {site.learning.map((item) => (
+                        <span class="rounded-full border border-neon-cyan/20 bg-neon-cyan/[0.06] px-2 py-0.5 font-mono text-[10px] text-neon-cyan">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.03] text-emerald-400">
+                    <UiIcon name="briefcase" class="h-3.5 w-3.5" />
+                  </span>
+                  <div>
+                    <span class="block text-slate-500">{t('about.lookingFor')}</span>
+                    <span class="text-slate-200">{site.now.lookingFor[lang]}</span>
+                  </div>
+                </li>
+                <li class="flex items-center gap-2.5 border-t border-white/[0.06] pt-3 text-slate-400">
+                  <UiIcon name="globe" class="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                  <span class="text-slate-500">{t('about.timezone')}</span>
+                  <span class="ml-auto font-mono text-[11px] text-slate-300">{site.timezone}</span>
+                </li>
+              </ul>
+            </div>
 
             <div class="mt-auto pt-6">
               <div class="flex items-center gap-2 border-t border-white/10 pt-5">
@@ -94,10 +139,30 @@ const t = useTranslations(lang);
           <h2 id="about-title" class="section-title">
             {t('about.title')}
           </h2>
+          <blockquote class="mt-5 border-l-2 border-neon-cyan/50 pl-4 text-base italic leading-relaxed text-slate-300">
+            {t('about.quote')}
+          </blockquote>
           <div class="mt-5 space-y-4 text-base leading-relaxed text-slate-400">
             <p>{t('about.p1')}</p>
             <p>{t('about.p2')}</p>
           </div>
+        </div>
+
+        <div
+          class="mt-6 flex flex-wrap items-center gap-2"
+          data-reveal
+          style="--reveal-delay:100ms"
+        >
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <UiIcon name="globe" class="h-4 w-4 text-neon-cyan" />
+            {t('about.languages')}
+          </span>
+          {site.languages.map((language) => (
+            <span class="badge">
+              {language.name[lang]}
+              <span class="text-slate-500"> · {language.level[lang]}</span>
+            </span>
+          ))}
         </div>
 
         <dl class="mt-8 grid grid-cols-3 gap-3 sm:gap-4" data-reveal style="--reveal-delay:120ms">

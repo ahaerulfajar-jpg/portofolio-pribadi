@@ -21,6 +21,28 @@ export const site = {
     en: 'Open to new opportunities',
   } as Localized,
   cv: '/cv.pdf',
+  learning: ['TypeScript', 'Next.js', 'Laravel'],
+  timezone: 'WITA (UTC+8)',
+  now: {
+    building: {
+      id: 'Portfolio pribadi & D-SPORT LIB',
+      en: 'Personal portfolio & D-SPORT LIB',
+    } as Localized,
+    lookingFor: {
+      id: 'Web Developer — full-time / remote',
+      en: 'Web Developer — full-time / remote',
+    } as Localized,
+  },
+  languages: [
+    {
+      name: { id: 'Indonesia', en: 'Indonesian' } as Localized,
+      level: { id: 'Native', en: 'Native' } as Localized,
+    },
+    {
+      name: { id: 'Inggris', en: 'English' } as Localized,
+      level: { id: 'Profesional · GEEPT 520', en: 'Professional · GEEPT 520' } as Localized,
+    },
+  ],
   photo: {
     src: '/images/profile/portrait.webp',
     srcset: '/images/profile/portrait-600.webp 600w, /images/profile/portrait.webp 900w',

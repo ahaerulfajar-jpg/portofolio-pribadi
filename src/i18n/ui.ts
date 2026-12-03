@@ -27,6 +27,15 @@ const id = {
   'about.status': 'Status',
   'about.focus': 'Fokus',
   'about.focusValue': 'Web Development & UI/UX',
+  'about.quote':
+    'Web yang baik bukan hanya terlihat rapi, tapi juga memudahkan orang menyelesaikan pekerjaannya.',
+  'about.now': 'Saat ini',
+  'about.building': 'Sedang membangun',
+  'about.learning': 'Sedang belajar',
+  'about.lookingFor': 'Sedang mencari',
+  'about.timezone': 'Zona waktu',
+  'about.languages': 'Bahasa',
+  'about.availableShort': 'Tersedia',
 
   // Statistik
   'stats.projects': 'Proyek nyata',
@@ -119,6 +128,15 @@ const en: typeof id = {
   'about.status': 'Status',
   'about.focus': 'Focus',
   'about.focusValue': 'Web Development & UI/UX',
+  'about.quote':
+    'Good web design isn’t just about looking clean — it’s about helping people get things done.',
+  'about.now': 'Now',
+  'about.building': 'Building',
+  'about.learning': 'Learning',
+  'about.lookingFor': 'Looking for',
+  'about.timezone': 'Time zone',
+  'about.languages': 'Languages',
+  'about.availableShort': 'Available',
 
   // Stats
   'stats.projects': 'Real projects',
