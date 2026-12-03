@@ -7,6 +7,7 @@ Website portofolio pribadi satu halaman dengan dua bahasa (Indonesia & Inggris),
 - **Bilingual** — `/` (Indonesia) dan `/en/` (Inggris) dengan tombol switch bahasa.
 - **Section lengkap** — Hero, Tentang, Proyek, Keahlian, Pendidikan & Sertifikasi, Kontak.
 - **Dark modern** — gradient neon cyan→violet, glass card, grid dekoratif.
+- **Foto profil** — portrait arch dengan neon disc, chip mengambang, dan cutout transparan.
 - **Animasi halus** — reveal on scroll, floating chips, hover effects.
 - **Aksesibel** — semantic HTML, skip link, focus ring, `prefers-reduced-motion`.
 - **SEO-ready** — meta tags, Open Graph, Twitter Card, hreflang, canonical.
@@ -41,9 +42,13 @@ npm run format:check # cek apakah format sudah rapi
 ├── .prettierignore         # file yang tidak perlu diformat
 ├── public/
 │   ├── cv.pdf              # CV asli yang bisa diunduh
-│   ├── favicon.svg
+│   ├── favicon.png         # ikon tab browser dari logo
+│   ├── apple-touch-icon.png
 │   ├── og-image.png
-│   └── images/projects/    # sampul proyek (WebP/SVG)
+│   ├── images/
+│   │   ├── brand/           # logo personal (WebP + PNG)
+│   │   ├── profile/         # foto profil Hero (WebP/PNG)
+│   │   └── projects/        # sampul proyek (WebP/SVG)
 ├── scripts/
 │   ├── generate-assets.mjs # generate ulang og-image.png
 │   └── format-dist.mjs     # rapikan HTML hasil build
@@ -68,7 +73,7 @@ npm run format:check # cek apakah format sudah rapi
 ## ✏️ Kustomisasi
 
 1. **Identitas & kontak** — edit `src/data/site.ts`
-   (nama, inisial, role, email, lokasi, sosial, statistik).
+   (nama, role, email, telepon/WhatsApp, lokasi, sosial, foto, statistik).
 2. **Proyek** — edit `src/data/projects.ts`, lalu ganti gambar di
    `public/images/projects/` (rasio 8:5, mis. 1200×750). Isi `demo` atau
    `repo` untuk menampilkan tombol tautan di kartu proyek.
@@ -81,6 +86,30 @@ npm run format:check # cek apakah format sudah rapi
    agar canonical/OG tags benar.
 8. **OG image** — ganti `public/og-image.png` atau jalankan
    `node scripts/generate-assets.mjs` (ukuran ideal 1200×630).
+
+### Logo & favicon
+
+- **Logo web** — `public/images/brand/logo.webp` (512×512, transparan) dengan
+  cadangan `logo.png`. Dipakai di navbar, footer, kartu Tentang, favicon, dan
+  OG image.
+- **Favicon** — `public/favicon.png` (64×64) dan `public/apple-touch-icon.png`
+  (180×180).
+- **OG image** — `node scripts/generate-assets.mjs` memakai `logo.png` sebagai
+  logo di gambar preview sosial.
+
+### Foto profil
+
+- Foto Hero ada di `public/images/profile/`:
+  - `portrait.webp` (900×1200, transparan) — dipakai di Hero.
+  - `portrait-600.webp` — versi kecil untuk layar HP.
+  - `portrait.png` (900×1200) — cadangan/versi editable.
+- Rasio **3:4**, subjek di tengah, latar transparan atau polos. Ganti ketiga
+  file dengan nama yang sama, atau sesuaikan `photo` di `src/data/site.ts`.
+- Sumber asli ada di `haerul fajar.png`. Jalankan
+  `node scripts/generate-assets.mjs` untuk memotong bagian dada ke atas
+  (crop 3:4) lalu membuat ketiga file di atas.
+- Frame arch, neon disc, dan chip diatur di `src/components/Hero.astro`.
+- Kartu kode `developer.ts` ada di section Tentang (`src/components/About.astro`).
 
 ## 🧹 Format Kode
 

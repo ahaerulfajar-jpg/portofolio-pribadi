@@ -1,5 +1,6 @@
 // Utilitas dev: membuat gambar Open Graph (PNG).
 // Jalankan dengan: node scripts/generate-assets.mjs
+import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,8 +41,6 @@ const ogSvg = `
 
   <circle cx="1010" cy="330" r="190" fill="none" stroke="#22d3ee" stroke-opacity="0.18"/>
   <circle cx="1010" cy="330" r="140" fill="none" stroke="#a855f7" stroke-opacity="0.22"/>
-  <circle cx="1010" cy="330" r="92" fill="url(#accent)" fill-opacity="0.9"/>
-  <text x="1010" y="352" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#08080c">AH</text>
 
   <text x="80" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="6" fill="#22d3ee">PORTFOLIO</text>
   <text x="78" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">A. Haerul Fajar S.</text>
@@ -54,6 +53,52 @@ const ogSvg = `
 </svg>`;
 
 await mkdir(publicDir, { recursive: true });
-await sharp(Buffer.from(ogSvg)).png().toFile(path.join(publicDir, 'og-image.png'));
+
+const logoSize = 260;
+const logo = await sharp(path.join(publicDir, 'images', 'brand', 'logo.png'))
+  .resize(logoSize, logoSize, {
+    fit: 'contain',
+    background: { r: 0, g: 0, b: 0, alpha: 0 },
+  })
+  .toBuffer();
+
+await sharp(Buffer.from(ogSvg))
+  .composite([
+    {
+      input: logo,
+      left: 1010 - logoSize / 2,
+      top: 330 - logoSize / 2,
+    },
+  ])
+  .png()
+  .toFile(path.join(publicDir, 'og-image.png'));
 
 console.log('✔ public/og-image.png berhasil dibuat.');
+
+/** ---------- Foto profil untuk Hero ---------- */
+const portraitDir = path.join(publicDir, 'images', 'profile');
+const portraitSourceCandidates = [
+  path.join(root, 'haerul fajar.png'),
+  path.join(portraitDir, 'haerul fajar.png'),
+];
+let portraitSource = portraitSourceCandidates.find((p) => existsSync(p));
+if (!portraitSource) {
+  throw new Error('Sumber foto profil tidak ditemukan: haerul fajar.png');
+}
+
+await mkdir(portraitDir, { recursive: true });
+
+for (const [width, filename, format] of [
+  [900, 'portrait.webp', 'webp'],
+  [600, 'portrait-600.webp', 'webp'],
+  [900, 'portrait.png', 'png'],
+]) {
+  let pipeline = sharp(portraitSource)
+    .extract({ left: 277, top: 0, width: 600, height: 800 })
+    .resize(width, Math.round((width * 4) / 3), { fit: 'fill' });
+  pipeline =
+    format === 'png' ? pipeline.png({ compressionLevel: 9 }) : pipeline.webp({ quality: 88 });
+  await pipeline.toFile(path.join(portraitDir, filename));
+
+  console.log(`✔ public/images/profile/${filename} berhasil dibuat.`);
+}

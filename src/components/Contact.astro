@@ -68,8 +68,8 @@ const t = useTranslations(lang);
           {site.socials.map((social) => (
             <a
               href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={social.href.startsWith('http') ? '_blank' : undefined}
+              rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition hover:-translate-y-0.5 hover:border-neon-cyan/50 hover:text-neon-cyan"
             >
               <BrandIcon name={social.icon} class="h-4 w-4" />

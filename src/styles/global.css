@@ -101,8 +101,74 @@
     @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm;
   }
 
+  /* Frame foto profil di Hero: lengkung di atas, sudut membulat di bawah. */
+  .arch-frame {
+    border-radius: 999px 999px 28px 28px;
+  }
+
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-300;
+  }
+
+  .skills-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .skills-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: skills-marquee 32s linear infinite;
+    will-change: transform;
+  }
+
+  .skills-marquee:hover .skills-marquee-track,
+  .skills-marquee:focus-within .skills-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .skills-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .skills-marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    white-space: nowrap;
+    color: #e2e8f0;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .skills-marquee-item:hover {
+    border-color: rgba(34, 211, 238, 0.35);
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+  }
+
+  .skills-marquee-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 0.875rem;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .skills-marquee-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f8fafc;
   }
 
   .nav-link {
@@ -174,9 +240,9 @@
     box-shadow 0.3s ease;
 }
 #site-nav[data-scrolled='true'] {
-  background-color: rgba(8, 8, 12, 0.86);
+  background-color: var(--color-ink);
   border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 12px 30px -24px rgba(0, 0, 0, 0.9);
 }
 
 [data-reveal] {
@@ -206,6 +272,15 @@
   animation: float 7s ease-in-out infinite;
 }
 
+@keyframes skills-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -220,5 +295,24 @@
   }
   .animate-ping {
     animation: none !important;
+  }
+  .skills-marquee-track {
+    animation: none !important;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .skills-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .skills-marquee-group[aria-hidden='true'] {
+    display: none !important;
+  }
+  .skills-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

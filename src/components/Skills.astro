@@ -6,6 +6,8 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const allSkills = skillGroups.flatMap((group) => group.items);
+const marqueeGroups = [allSkills, allSkills];
 ---
 
 <section id="skills" class="section" aria-labelledby="skills-title">
@@ -18,22 +20,21 @@ const t = useTranslations(lang);
       description={t('skills.description')}
     />
 
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
-      {skillGroups.map((group, index) => (
-        <div class="card p-6" data-reveal style={`--reveal-delay:${index * 90}ms`}>
-          <h3 class="font-display text-lg font-semibold text-white">{group.title[lang]}</h3>
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {group.items.map((skill) => (
-              <li class="badge gap-2 py-1.5 pl-2 pr-3 transition hover:border-neon-cyan/40 hover:text-white">
-                <span class="grid h-6 w-6 place-items-center rounded-md bg-white/[0.06]">
-                  <BrandIcon name={skill.icon} class="h-3.5 w-3.5" />
+    <div class="skills-marquee mt-12" data-reveal>
+      <div class="skills-marquee-track">
+        {marqueeGroups.map((items, groupIndex) => (
+          <ul class="skills-marquee-group" aria-hidden={groupIndex > 0 ? 'true' : undefined}>
+            {items.map((skill) => (
+              <li class="skills-marquee-item card">
+                <span class="skills-marquee-icon">
+                  <BrandIcon name={skill.icon} color={skill.color} class="h-6 w-6 sm:h-7 sm:w-7" />
                 </span>
-                {skill.name}
+                <span class="skills-marquee-name">{skill.name}</span>
               </li>
             ))}
           </ul>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 </section>

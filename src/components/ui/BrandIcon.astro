@@ -4,9 +4,10 @@ import { icons } from '@iconify-json/simple-icons';
 interface Props {
   name: string;
   class?: string;
+  color?: string;
 }
 
-const { name, class: className = 'h-4 w-4' } = Astro.props;
+const { name, class: className = 'h-4 w-4', color } = Astro.props;
 
 // Terima format "simple-icons:github" maupun "github".
 const slug = name.includes(':') ? name.slice(name.indexOf(':') + 1) : name;
@@ -22,6 +23,7 @@ const body = icon?.body ?? '';
     viewBox={`0 0 ${width} ${height}`}
     fill="currentColor"
     class={className}
+    style={color ? `color:${color}` : undefined}
     aria-hidden="true"
     set:html={body}
   />

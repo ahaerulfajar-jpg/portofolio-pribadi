@@ -31,7 +31,7 @@ const id = {
   // Statistik
   'stats.projects': 'Proyek nyata',
   'stats.gpa': 'IPK',
-  'stats.tech': 'Teknologi & tools',
+  'stats.tech': 'Teknologi',
 
   // Proyek
   'projects.eyebrow': 'Portofolio',
@@ -122,7 +122,7 @@ const en: typeof id = {
   // Stats
   'stats.projects': 'Real projects',
   'stats.gpa': 'GPA',
-  'stats.tech': 'Technologies & tools',
+  'stats.tech': 'Technology',
 
   // Projects
   'projects.eyebrow': 'Portfolio',
