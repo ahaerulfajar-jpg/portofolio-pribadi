@@ -32,6 +32,7 @@ export const projects: Project[] = [
     tags: ['PHP 8', 'MySQL', 'Responsive UI'],
     year: '2025–2026',
     demo: 'https://simpatitransmakassar.com/',
+    repo: 'https://github.com/ahaerulfajar-jpg/rental_mobil2',
     cover: '/images/projects/rental-mobil.webp',
   },
   {
