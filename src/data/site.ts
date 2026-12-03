@@ -40,7 +40,7 @@ export const site = {
     },
     {
       name: { id: 'Inggris', en: 'English' } as Localized,
-      level: { id: 'Profesional · GEEPT 520', en: 'Professional · GEEPT 520' } as Localized,
+      level: { id: 'Menengah', en: 'Intermediate' } as Localized,
     },
   ],
   photo: {
