@@ -50,6 +50,7 @@ export const projects: Project[] = [
     },
     tags: ['PHP', 'MySQL', 'PDF', 'YouTube'],
     year: '2025–2026',
+    repo: 'https://github.com/ahaerulfajar-jpg/d-sport-lib',
     cover: '/images/projects/modul-pembelajaran.svg',
   },
 ];
